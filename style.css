@@ -1,0 +1,14 @@
+/*
+Theme Name:   SSRW (Astra enfant)
+Description:  Thème enfant d'Astra pour le site SSRW. Les personnalisations (CSS, gabarits, gabarits de SSRW Connector dans ssrw-connector/) se font ici, pour survivre aux mises à jour d'Astra.
+Author:       SSRW
+Template:     astra
+Version:      0.2.0
+Requires at least: 6.4
+Requires PHP: 8.1
+License:      GPL-2.0-or-later
+License URI:  https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain:  astra-ssrw
+*/
+
+/* Styles propres au site SSRW : chargés après ceux d'Astra. */
