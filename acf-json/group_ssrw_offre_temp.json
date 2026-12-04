@@ -1,0 +1,127 @@
+{
+    "key": "group_ssrw_offre_temp",
+    "title": "Offre temporaire",
+    "fields": [
+        {
+            "key": "field_ssrw_offre_temp_avantage",
+            "label": "Avantage",
+            "name": "avantage",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "En quelques mots, par exemple « -20 % sur toute la collection ». Le détail va dans le contenu.",
+            "required": 1,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "maxlength": 120,
+            "default_value": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_ssrw_offre_temp_date_debut",
+            "label": "Date de début",
+            "name": "date_debut",
+            "aria-label": "",
+            "type": "date_picker",
+            "instructions": "Premier jour d'affichage. Vide : dès la publication.",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "display_format": "d\/m\/Y",
+            "return_format": "Ymd",
+            "first_day": 1,
+            "default_to_current_date": 0
+        },
+        {
+            "key": "field_ssrw_offre_temp_date_fin",
+            "label": "Date de fin",
+            "name": "date_fin",
+            "aria-label": "",
+            "type": "date_picker",
+            "instructions": "Dernier jour de l'offre : elle disparaît ensuite de l'accueil.",
+            "required": 1,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "display_format": "d\/m\/Y",
+            "return_format": "Ymd",
+            "first_day": 1,
+            "default_to_current_date": 0
+        },
+        {
+            "key": "field_ssrw_offre_temp_fiche",
+            "label": "Fiche Wal+ liée",
+            "name": "fiche_walplus",
+            "aria-label": "",
+            "type": "post_object",
+            "instructions": "Facultatif : partenaire Wal+ qui propose l'offre.",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "post_type": [
+                "offres_walplus"
+            ],
+            "return_format": "id",
+            "allow_null": 1,
+            "multiple": 0,
+            "ui": 1,
+            "taxonomy": [],
+            "bidirectional_target": []
+        },
+        {
+            "key": "field_ssrw_offre_temp_lien",
+            "label": "Lien externe",
+            "name": "lien_externe",
+            "aria-label": "",
+            "type": "url",
+            "instructions": "Facultatif : page de l'offre chez le partenaire.",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "ssrw_offre_temp"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [],
+    "active": true,
+    "description": "",
+    "show_in_rest": false,
+    "display_title": "",
+    "enable_acf_abilities": true,
+    "ai_description": "",
+    "modified": 1796388319
+}

@@ -3,7 +3,7 @@ Theme Name:   SSRW (Astra enfant)
 Description:  Thème enfant d'Astra pour le site SSRW. Les personnalisations (CSS, gabarits, gabarits de SSRW Connector dans ssrw-connector/) se font ici, pour survivre aux mises à jour d'Astra.
 Author:       SSRW
 Template:     astra
-Version:      0.6.0
+Version:      0.7.0
 Requires at least: 6.4
 Requires PHP: 8.1
 License:      GPL-2.0-or-later
@@ -12,6 +12,100 @@ Text Domain:  astra-ssrw
 */
 
 /* Styles propres au site SSRW : chargés après ceux d'Astra. */
+
+/* En-tête : éléments « SSRW – Bienvenue » et « SSRW – Langues » du constructeur d'Astra (inc/en-tete.php). */
+
+.ssrw-bienvenue {
+	position: relative;
+	display: inline-block;
+}
+
+.ssrw-bienvenue__toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4em;
+	padding: 0.4em 0;
+	font-weight: 600;
+	cursor: pointer;
+	list-style: none;
+}
+
+.ssrw-bienvenue__toggle::-webkit-details-marker {
+	display: none;
+}
+
+.ssrw-bienvenue__toggle::after {
+	content: "";
+	width: 0.45em;
+	height: 0.45em;
+	border-right: 2px solid currentColor;
+	border-bottom: 2px solid currentColor;
+	transform: translateY(-25%) rotate(45deg);
+	transition: transform 0.15s;
+}
+
+.ssrw-bienvenue[open] > .ssrw-bienvenue__toggle::after {
+	transform: translateY(25%) rotate(-135deg);
+}
+
+.ssrw-bienvenue__menu {
+	position: absolute;
+	top: 100%;
+	right: 0;
+	z-index: 100;
+	min-width: 15em;
+	margin: 0.25em 0 0;
+	padding: 0.4em 0;
+	list-style: none;
+	background: #fff;
+	border: 1px solid #e5e7eb;
+	border-radius: 6px;
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+}
+
+/* Menu mobile (Off-Canvas) : sous-menu dans le flux, sans ombre. */
+.ast-mobile-popup-content .ssrw-bienvenue__menu {
+	position: static;
+	min-width: 0;
+	box-shadow: none;
+}
+
+.ssrw-bienvenue__menu a {
+	display: block;
+	padding: 0.5em 1em;
+	color: inherit;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.ssrw-bienvenue__menu a:hover,
+.ssrw-bienvenue__menu a:focus-visible,
+.ssrw-bienvenue__menu a[aria-current="page"] {
+	background: color-mix(in srgb, var(--ast-global-color-0, #0170b9) 8%, #fff);
+	color: var(--ast-global-color-0, #0170b9);
+}
+
+.ssrw-langues ul {
+	display: flex;
+	gap: 0.25em;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ssrw-langues a {
+	display: inline-block;
+	padding: 0.2em 0.45em;
+	border-radius: 4px;
+	font-size: 0.9em;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.ssrw-langues a[aria-current="true"] {
+	background: var(--ast-global-color-0, #0170b9);
+	color: #fff;
+}
 
 /* Fiches « Contacts » (single-contacts.php) : complète la feuille de SSRW Connector (notices, grilles, boutons). */
 
@@ -870,6 +964,543 @@ ul.ssrw-avis-list {
 
 @media (max-width: 768px) {
 	.ssrw-actus__grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+/*
+ * Accueil des membres (page « Espace agent ») : [ssrw_une], [ssrw_actus], motifs « Formulaires en
+ * ligne » et « Lettre d'informations », [ssrw_walplus], [ssrw_walcome].
+ *
+ * Contenus (avis, offres, Walcome) en cartes blanches ; appels à l'action (formulaires, lettre)
+ * en bandeaux teintés ; mêmes titres de section partout.
+ */
+
+/* Rythme vertical : un espace fixe entre les sections. */
+.entry-content .ssrw-une,
+.entry-content .ssrw-actus,
+.entry-content .ssrw-offres-home,
+.entry-content > .ssrw-encadre,
+.entry-content > .ssrw-accueil-duo {
+	margin-top: 3em;
+	margin-bottom: 0;
+}
+
+/* Titres de section : même taille et même espacement. */
+.ssrw-une > h2,
+.ssrw-actus h2,
+.ssrw-offres-home > h2,
+.ssrw-walcome-home > h2,
+.ssrw-encadre h2 {
+	margin: 0 0 0.75em;
+	font-size: 1.4em;
+	line-height: 1.25;
+}
+
+.ssrw-actus__section + .ssrw-actus__section {
+	margin-top: 2.5em;
+}
+
+.ssrw-actus__empty {
+	opacity: 0.75;
+}
+
+/* Liens en forme de bouton ou de titre : jamais soulignés (Astra souligne les liens du contenu). */
+.entry-content a.ssrw-button-link,
+.entry-content a.ssrw-une__button,
+.entry-content .ssrw-actu__title a,
+.entry-content .ssrw-une__title a {
+	text-decoration: none;
+}
+
+.entry-content .ssrw-actu__title a:hover,
+.entry-content .ssrw-actu__title a:focus {
+	text-decoration: underline;
+}
+
+/*
+ * Appels à l'action (motifs « Formulaires en ligne », « Lettre d'informations ») : bandeau teinté.
+ * Astra ajoute une grande marge intérieure aux groupes de premier niveau : remplacée ici.
+ */
+.entry-content .ssrw-encadre.wp-block-group {
+	padding: 1.75em 2em;
+	border: 0;
+	border-left: 4px solid var(--ast-global-color-0, #0170b9);
+	border-radius: 6px;
+	background: #f9fafb;
+	background: color-mix(in srgb, var(--ast-global-color-0, #0170b9) 6%, #fff);
+}
+
+.ssrw-encadre.wp-block-group {
+	text-align: left;
+}
+
+/* WordPress centre les enfants d'un groupe « contraint » avec des marges auto !important. */
+.ssrw-encadre.is-layout-constrained > * {
+	max-width: none;
+	margin-right: 0 !important;
+	margin-left: 0 !important;
+}
+
+.ssrw-encadre > p {
+	margin: 0;
+}
+
+.ssrw-encadre .wp-block-buttons {
+	margin: 1.25em 0 0;
+}
+
+/* Pleine largeur : texte à gauche, bouton à droite. */
+@media (min-width: 769px) {
+	.entry-content > .ssrw-encadre.wp-block-group {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		column-gap: 2em;
+		align-items: center;
+	}
+
+	.entry-content > .ssrw-encadre > h2 {
+		grid-column: 1;
+		margin-bottom: 0.3em;
+	}
+
+	.entry-content > .ssrw-encadre > p {
+		grid-column: 1;
+	}
+
+	.entry-content > .ssrw-encadre > .wp-block-buttons {
+		grid-row: 1 / span 2;
+		grid-column: 2;
+		margin: 0;
+	}
+}
+
+/* Bouton-lien (Walcome, offre temporaire). */
+.ssrw-button-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5em;
+	padding: 0.6em 1.2em;
+	border: 2px solid var(--ast-global-color-0, #0170b9);
+	border-radius: 4px;
+	background: var(--ast-global-color-0, #0170b9);
+	color: #fff;
+	font-weight: 600;
+}
+
+.entry-content a.ssrw-button-link,
+.entry-content a.ssrw-button-link:visited {
+	color: #fff;
+}
+
+.entry-content a.ssrw-button-link:hover,
+.entry-content a.ssrw-button-link:focus {
+	background: transparent;
+	color: var(--ast-global-color-0, #0170b9);
+}
+
+.entry-content a.ssrw-button-link--secondary {
+	background: transparent;
+	color: var(--ast-global-color-0, #0170b9);
+}
+
+/* Carte blanche commune (À la une, offres, Walcome) : même style que la carte de connexion. */
+.ssrw-une__item,
+.ssrw-accueil-duo .ssrw-walcome-home {
+	border: 1px solid var(--ssrw-border, #e5e7eb);
+	border-radius: 6px;
+	background: #fff;
+	box-shadow: 0 2px 10px rgba(16, 24, 40, 0.06);
+}
+
+/*
+ * À la une : disposition selon le nombre d'entrées (classe ssrw-une--count-N).
+ * 1 = bandeau peu haut ; 2 = deux colonnes égales ; 3 = une grande à gauche, deux petites
+ * empilées à droite sur la même hauteur. Hauteur des images plafonnée pour que le bloc tienne
+ * dans l'écran avec la suite de la page.
+ */
+.ssrw-une__grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 1.5em;
+}
+
+.ssrw-une--count-2 .ssrw-une__grid {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ssrw-une--count-3 .ssrw-une__grid {
+	grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+.ssrw-une__side {
+	display: grid;
+	grid-template-rows: repeat(2, 1fr);
+	gap: 1.5em;
+}
+
+.ssrw-une__item {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+
+.ssrw-une__image {
+	flex: none;
+}
+
+.ssrw-une__image img {
+	display: block;
+	width: 100%;
+	height: 200px;
+	object-fit: cover;
+}
+
+/* Bandeau (1 entrée) : image allongée, plafonnée. */
+.ssrw-une--count-1 .ssrw-une__image img {
+	height: auto;
+	max-height: 300px;
+	aspect-ratio: 21 / 9;
+}
+
+/* Grande mise en avant (3 entrées) : remplit la hauteur des deux petites cartes. */
+.ssrw-une--count-3 .ssrw-une__item--main .ssrw-une__image {
+	flex: 1;
+	min-height: 220px;
+}
+
+.ssrw-une--count-3 .ssrw-une__item--main .ssrw-une__image img {
+	height: 100%;
+}
+
+/* Petites cartes (3 entrées) : image courte. */
+.ssrw-une__item--side .ssrw-une__image img {
+	height: 120px;
+}
+
+.ssrw-une--count-2 .ssrw-une__item .ssrw-une__image img {
+	height: 220px;
+}
+
+.ssrw-une__body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	align-items: flex-start;
+	padding: 1em 1.25em 1.25em;
+}
+
+.ssrw-une--count-3 .ssrw-une__item--main .ssrw-une__body {
+	flex: none;
+}
+
+.ssrw-une__title {
+	margin: 0 0 0.4em;
+	font-size: 1.1em;
+	line-height: 1.35;
+}
+
+.ssrw-une__item--main .ssrw-une__title {
+	font-size: 1.35em;
+}
+
+.entry-content .ssrw-une__text {
+	margin: 0 0 1em;
+}
+
+.ssrw-une__button {
+	margin-top: auto;
+	padding: 0.5em 1.1em;
+	border-radius: 4px;
+	background: var(--ast-global-color-0, #0170b9);
+	font-weight: 600;
+}
+
+.entry-content a.ssrw-une__button,
+.entry-content a.ssrw-une__button:visited {
+	color: #fff;
+}
+
+.entry-content a.ssrw-une__button:hover,
+.entry-content a.ssrw-une__button:focus {
+	text-decoration: underline;
+}
+
+/* Offres Wal+ du moment : mêmes cartes que les actualités, sur 4 colonnes. */
+.ssrw-offres-home__grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 1.5em;
+}
+
+.ssrw-offre-home__image img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+}
+
+/* Logo d'une offre Wal+ : affiché en entier, sans recadrage. */
+.ssrw-offre-home__image--logo {
+	padding: 1em 1.5em;
+	border-bottom: 1px solid var(--ssrw-border, #e5e7eb);
+	background: #fff;
+}
+
+.ssrw-offre-home__image--logo img {
+	aspect-ratio: 2 / 1;
+	object-fit: contain;
+}
+
+.ssrw-offre-home__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4em;
+	align-items: center;
+	margin: 0 0 0.5em;
+	font-size: 0.85em;
+}
+
+.ssrw-offre-temp__avantage {
+	font-size: 1.2em;
+	font-weight: 700;
+}
+
+.ssrw-offre-temp__links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75em;
+}
+
+/*
+ * Deux colonnes : dernier Walcome | lettre d'informations. Astra ajoute une marge intérieure aux
+ * colonnes de premier niveau : retirée pour l'alignement sur le reste de la page.
+ */
+.entry-content > .wp-block-columns.ssrw-accueil-duo {
+	gap: 1.5em;
+	padding: 0;
+	align-items: stretch !important; /* Le cœur de WordPress impose « normal !important ». */
+}
+
+.ssrw-accueil-duo > .wp-block-column {
+	display: flex;
+	flex-direction: column;
+}
+
+.ssrw-accueil-duo .ssrw-walcome-home,
+.ssrw-accueil-duo .ssrw-encadre.wp-block-group {
+	flex: 1;
+	margin: 0;
+	padding: 1.75em 2em;
+}
+
+.ssrw-walcome-home__body {
+	display: flex;
+	gap: 1.5em;
+	align-items: flex-start;
+}
+
+.ssrw-walcome-home__cover {
+	flex: 0 0 110px;
+}
+
+.ssrw-walcome-home__cover img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 2px;
+	box-shadow: 0 2px 8px rgba(16, 24, 40, 0.15);
+}
+
+/* Pas de couverture : vignette neutre au format magazine. */
+.ssrw-walcome-home__cover--placeholder {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	aspect-ratio: 3 / 4;
+	border-radius: 2px;
+	background: var(--ssrw-item-bg, #f3f4f6);
+	color: var(--ast-global-color-0, #0170b9);
+}
+
+.ssrw-walcome-home__cover--placeholder .ssrw-icon {
+	width: 40%;
+	height: auto;
+	opacity: 0.6;
+}
+
+.entry-content .ssrw-walcome-home__text > * {
+	margin: 0;
+}
+
+.ssrw-walcome-home__title {
+	font-size: 1.15em;
+	font-weight: 700;
+}
+
+.entry-content .ssrw-walcome-home__period {
+	margin-bottom: 1em;
+	opacity: 0.75;
+}
+
+.entry-content .ssrw-walcome-home__text .ssrw-actus__all {
+	margin-top: 1em;
+}
+
+.ssrw-walcome-home .ssrw-button-link .ssrw-icon {
+	width: 1.2em;
+	height: 1.2em;
+}
+
+@media (max-width: 921px) {
+	.ssrw-offres-home__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 768px) {
+	.ssrw-une .ssrw-une__grid,
+	.ssrw-offres-home__grid {
+		grid-template-columns: 1fr;
+	}
+
+	.ssrw-une .ssrw-une__item .ssrw-une__image img {
+		height: 180px;
+	}
+}
+
+/* Bas de page : espace sous les deux colonnes Walcome | lettre d'informations. */
+.entry-content > .ssrw-accueil-duo:last-child {
+	margin-bottom: 3em;
+}
+
+/*
+ * [ssrw_notifications] : avis Urgent et Important en notifications compactes (sans titre de
+ * section) ; « Lire la suite » à droite sur grand écran.
+ */
+.entry-content .ssrw-notifications {
+	margin: 1.5em 0 0;
+}
+
+.ssrw-avis-list--notifications {
+	margin: 0;
+}
+
+.ssrw-avis-list--notifications .ssrw-avis {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	column-gap: 1.5em;
+	align-items: center;
+	margin: 0 0 0.5em;
+	padding: 0.75em 1.25em;
+	border-radius: 4px;
+}
+
+.ssrw-avis-list--notifications .ssrw-avis:last-child {
+	margin-bottom: 0;
+}
+
+.entry-content .ssrw-avis-list--notifications .ssrw-avis__title {
+	margin: 0;
+	font-size: 1em;
+	font-weight: 700;
+}
+
+.ssrw-avis-list--notifications .ssrw-avis__date {
+	display: none;
+}
+
+.ssrw-avis-list--notifications .ssrw-avis__text {
+	grid-column: 1;
+	font-size: 0.9em;
+}
+
+.ssrw-avis-list--notifications .ssrw-avis__more {
+	grid-row: 1 / span 2;
+	grid-column: 2;
+	margin: 0;
+	white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+	.ssrw-avis-list--notifications .ssrw-avis {
+		grid-template-columns: 1fr;
+	}
+
+	.ssrw-avis-list--notifications .ssrw-avis__more {
+		grid-row: auto;
+		grid-column: 1;
+		margin-top: 0.4em;
+	}
+}
+
+/* Lettre d'informations : formulaires d'inscription et de désabonnement (inc/newsletter.php). */
+.ssrw-lettre-form {
+	max-width: 32em;
+}
+
+.ssrw-encadre .ssrw-lettre-form {
+	max-width: none;
+	margin-top: 1em;
+}
+
+.entry-content .ssrw-lettre-form form > p,
+.entry-content .ssrw-lettre-form__names > p {
+	margin: 0 0 0.85em;
+}
+
+.ssrw-lettre-form__names {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	column-gap: 1em;
+}
+
+.ssrw-lettre-form__field label {
+	display: block;
+	margin-bottom: 0.25em;
+	font-weight: 600;
+}
+
+.ssrw-lettre-form__field input {
+	width: 100%;
+	background: #fff;
+}
+
+.ssrw-lettre-form__consent {
+	display: flex;
+	gap: 0.6em;
+	align-items: flex-start;
+	font-size: 0.9em;
+}
+
+.ssrw-lettre-form__consent input {
+	flex: none;
+	width: 1.1em;
+	height: 1.1em;
+	margin-top: 0.2em;
+}
+
+.entry-content .ssrw-lettre-form__submit {
+	margin-bottom: 0;
+}
+
+.ssrw-lettre-form button.ssrw-button-link {
+	cursor: pointer;
+}
+
+.ssrw-lettre-form button.ssrw-button-link:hover,
+.ssrw-lettre-form button.ssrw-button-link:focus {
+	background: transparent;
+	color: var(--ast-global-color-0, #0170b9);
+}
+
+.entry-content .ssrw-lettre-form__unsubscribe {
+	margin: 1em 0 0;
+	font-size: 0.85em;
+}
+
+@media (max-width: 544px) {
+	.ssrw-lettre-form__names {
 		grid-template-columns: 1fr;
 	}
 }

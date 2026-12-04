@@ -34,7 +34,7 @@ get_header();
 					<p class="ssrw-avis-single__meta">
 						<?php echo astra_ssrw_avis_time( get_post() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Échappé dans la fonction. ?>
 						<?php if ( '' !== $astra_ssrw_end ) : ?>
-							· <?php echo esc_html( sprintf( /* translators: %s: date de fin d'affichage. */ __( 'Affiché jusqu\'au %s', 'astra-ssrw' ), astra_ssrw_avis_format_day( $astra_ssrw_end ) ) ); ?>
+							· <?php echo esc_html( sprintf( /* translators: %s: date de fin d'affichage. */ __( 'Affiché jusqu\'au %s', 'astra-ssrw' ), astra_ssrw_format_ymd( $astra_ssrw_end ) ) ); ?>
 						<?php endif; ?>
 					</p>
 				</header>

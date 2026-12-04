@@ -5,8 +5,8 @@
  * - Emplacement « Menu principal (agent connecté) » : remplace le menu principal (et le menu
  *   mobile) dès qu'un utilisateur est connecté.
  * - Menu mobile sans menu assigné : reprend le menu principal (au lieu de la liste des pages).
- * - Menu connecté : ajoute « Bienvenue {nom} » avec un sous-menu (modifier ses informations,
- *   se déconnecter).
+ * - « Bienvenue {nom} » n'est plus dans le menu : élément d'en-tête
+ *   « SSRW – Bienvenue » (inc/en-tete.php).
  *
  * Multilingue : tout passe par les emplacements (get_nav_menu_locations), que Polylang et WPML
  * traduisent par langue ; les libellés sont traduisibles (domaine astra-ssrw).
@@ -82,114 +82,9 @@ function astra_ssrw_nav_menu_args( $args ): array {
 		$args['menu'] = $menu_id;
 	}
 
-	$locations = get_nav_menu_locations();
-	$logged_id = (int) ( $locations[ ASTRA_SSRW_LOGGED_LOCATION ] ?? 0 );
-
-	$args['astra_ssrw_logged'] = is_user_logged_in() && $logged_id > 0 && $menu_id === $logged_id;
-
 	return $args;
 }
 add_filter( 'wp_nav_menu_args', 'astra_ssrw_nav_menu_args' );
-
-/**
- * Ajoute « Bienvenue {nom} » et son sous-menu à la fin du menu connecté.
- *
- * @param array    $items Éléments triés.
- * @param stdClass $args  Arguments de wp_nav_menu().
- */
-function astra_ssrw_welcome_items( $items, $args ): array {
-	if ( empty( $args->astra_ssrw_logged ) ) {
-		return $items;
-	}
-
-	$user = wp_get_current_user();
-	if ( ! $user->exists() ) {
-		return $items;
-	}
-
-	$parent_id = 990001;
-	$children  = array(
-		array(
-			'id'    => 990002,
-			/**
-			 * URL de « Modifier ses informations » (par défaut : l'espace agent de SSRW Connector).
-			 *
-			 * @param string $url URL.
-			 */
-			'url'   => (string) apply_filters( 'astra_ssrw_profile_url', astra_ssrw_profile_url() ),
-			'title' => __( 'Modifier ses informations', 'astra-ssrw' ),
-		),
-	);
-
-	// Agents SSRW uniquement (le mot de passe est celui du webservice), si la page est configurée.
-	$password_url = astra_ssrw_password_url();
-	if ( '' !== $password_url ) {
-		$children[] = array(
-			'id'    => 990004,
-			'url'   => $password_url,
-			'title' => __( 'Modifier mon mot de passe', 'astra-ssrw' ),
-		);
-	}
-
-	$children = array_merge(
-		$children,
-		array(
-			array(
-				'id'    => 990003,
-				'url'   => wp_logout_url( home_url( '/' ) ),
-				'title' => __( 'Se déconnecter', 'astra-ssrw' ),
-			),
-		)
-	);
-
-	/* translators: %s: nom complet de l'utilisateur connecté. */
-	$items[] = astra_ssrw_menu_item( $parent_id, 0, sprintf( __( 'Bienvenue %s', 'astra-ssrw' ), $user->display_name ), '#', array( 'menu-item-has-children', 'astra-ssrw-welcome' ) );
-
-	foreach ( $children as $child ) {
-		$items[] = astra_ssrw_menu_item( $child['id'], $parent_id, $child['title'], $child['url'] );
-	}
-
-	return $items;
-}
-add_filter( 'wp_nav_menu_objects', 'astra_ssrw_welcome_items', 10, 2 );
-
-/**
- * Élément de menu virtuel (non enregistré en base).
- *
- * @param int      $id          Identifiant unique (non utilisé par un vrai élément).
- * @param int      $parent_item Identifiant du parent, 0 pour le premier niveau.
- * @param string   $title       Libellé (échappé par le walker).
- * @param string   $url         URL.
- * @param string[] $classes     Classes CSS supplémentaires.
- */
-function astra_ssrw_menu_item( int $id, int $parent_item, string $title, string $url, array $classes = array() ): WP_Post {
-	$current = '#' !== $url && untrailingslashit( $url ) === untrailingslashit( home_url( add_query_arg( array() ) ) );
-
-	$item = new WP_Post(
-		(object) array(
-			'ID'        => $id,
-			'post_type' => 'nav_menu_item',
-			'filter'    => 'raw',
-		)
-	);
-
-	$item->db_id            = $id;
-	$item->menu_item_parent = $parent_item;
-	$item->object_id        = $id;
-	$item->object           = 'custom';
-	$item->type             = 'custom';
-	$item->type_label       = '';
-	$item->title            = $title;
-	$item->url              = $url;
-	$item->target           = '';
-	$item->attr_title       = '';
-	$item->description      = '';
-	$item->xfn              = '';
-	$item->current          = $current;
-	$item->classes          = array_merge( array( 'menu-item', 'menu-item-type-custom' ), $classes, $current ? array( 'current-menu-item' ) : array() );
-
-	return $item;
-}
 
 /**
  * URL de l'espace agent configurée dans SSRW Connector, sinon l'accueil.

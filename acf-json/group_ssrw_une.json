@@ -1,0 +1,190 @@
+{
+    "key": "group_ssrw_une",
+    "title": "À la une",
+    "fields": [
+        {
+            "key": "field_ssrw_une_image",
+            "label": "Image",
+            "name": "image",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "Format paysage (16:9) conseillé.",
+            "required": 1,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all",
+            "min_width": 0,
+            "min_height": 0,
+            "min_size": 0,
+            "max_width": 0,
+            "max_height": 0,
+            "max_size": 0,
+            "mime_types": ""
+        },
+        {
+            "key": "field_ssrw_une_texte",
+            "label": "Texte court",
+            "name": "texte",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "maxlength": 300,
+            "rows": 3,
+            "new_lines": "",
+            "default_value": "",
+            "placeholder": ""
+        },
+        {
+            "key": "field_ssrw_une_bouton",
+            "label": "Libellé du bouton",
+            "name": "bouton_libelle",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Par défaut : « En savoir plus ». Le bouton n'apparaît que si un lien est renseigné.",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "En savoir plus",
+            "default_value": "",
+            "maxlength": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_ssrw_une_lien",
+            "label": "Lien",
+            "name": "lien",
+            "aria-label": "",
+            "type": "url",
+            "instructions": "Adresse complète, interne ou externe.",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": ""
+        },
+        {
+            "key": "field_ssrw_une_onglet",
+            "label": "Nouvel onglet",
+            "name": "nouvel_onglet",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "Ouvrir le lien dans un nouvel onglet",
+            "default_value": 0,
+            "ui": 0,
+            "ui_on_text": "",
+            "ui_off_text": ""
+        },
+        {
+            "key": "field_ssrw_une_ordre",
+            "label": "Ordre",
+            "name": "ordre",
+            "aria-label": "",
+            "type": "number",
+            "instructions": "Les plus petits d'abord : la première entrée est la grande mise en avant (3 entrées affichées au plus).",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": 0,
+            "step": 1,
+            "min": "",
+            "max": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_ssrw_une_date_debut",
+            "label": "Date de début",
+            "name": "date_debut",
+            "aria-label": "",
+            "type": "date_picker",
+            "instructions": "Premier jour d'affichage. Vide : dès la publication.",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "display_format": "d\/m\/Y",
+            "return_format": "Ymd",
+            "first_day": 1,
+            "default_to_current_date": 0
+        },
+        {
+            "key": "field_ssrw_une_date_fin",
+            "label": "Date de fin",
+            "name": "date_fin",
+            "aria-label": "",
+            "type": "date_picker",
+            "instructions": "Dernier jour d'affichage. Vide : sans fin.",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "display_format": "d\/m\/Y",
+            "return_format": "Ymd",
+            "first_day": 1,
+            "default_to_current_date": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "ssrw_une"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [],
+    "active": true,
+    "description": "",
+    "show_in_rest": false,
+    "display_title": "",
+    "enable_acf_abilities": true,
+    "ai_description": "",
+    "modified": 1796388319
+}

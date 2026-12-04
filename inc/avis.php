@@ -41,38 +41,6 @@ function astra_ssrw_avis_level( int $post_id ): string {
 }
 
 /**
- * Jour courant au format de stockage ACF des dates (Ymd), dans le fuseau du site.
- */
-function astra_ssrw_avis_today(): string {
-	return str_replace( '-', '', substr( current_time( 'mysql' ), 0, 10 ) );
-}
-
-/**
- * Clause meta : avis sans date de fin, ou dont la date de fin n'est pas passée.
- *
- * @return array<int|string, mixed>
- */
-function astra_ssrw_avis_active_clause(): array {
-	return array(
-		'relation' => 'OR',
-		array(
-			'key'     => 'date_fin',
-			'compare' => 'NOT EXISTS',
-		),
-		array(
-			'key'   => 'date_fin',
-			'value' => '',
-		),
-		array(
-			'key'     => 'date_fin',
-			'value'   => astra_ssrw_avis_today(),
-			'compare' => '>=',
-			'type'    => 'NUMERIC',
-		),
-	);
-}
-
-/**
  * Avis actifs (publiés, non échus), du plus urgent au moins urgent, puis du plus récent au plus ancien.
  *
  * Requête unique de tous les affichages d'avis.
@@ -83,7 +51,7 @@ function astra_ssrw_avis_active_clause(): array {
  * @return WP_Post[]
  */
 function astra_ssrw_avis_actifs( bool $deconnectes_only, array $levels = array(), int $limit = 0 ): array {
-	$meta_query = array( astra_ssrw_avis_active_clause() );
+	$meta_query = array( astra_ssrw_period_clause( null, 'date_fin' ) );
 	if ( $deconnectes_only ) {
 		// Champ absent ou décoché : non visible.
 		$meta_query[] = array(
@@ -185,15 +153,19 @@ function astra_ssrw_avis_more_link( WP_Post $post ): string {
  *
  * @param WP_Post[] $avis      Avis.
  * @param bool      $with_link Lien vers la page de l'avis (réservée aux connectés).
- * @param int       $heading   Niveau du titre de chaque avis (2 à 6).
+ * @param int       $heading   Niveau du titre de chaque avis (2 à 6) ; 0 : notifications compactes,
+ *                             sans titre de section (titre de l'avis en paragraphe).
  */
 function astra_ssrw_avis_render_list( array $avis, bool $with_link, int $heading = 3 ): string {
 	if ( ! $avis ) {
 		return '';
 	}
 
-	$tag = 'h' . max( 2, min( 6, $heading ) );
-	$out = '<ul class="ssrw-avis-list">';
+	$compact = 0 === $heading;
+	$tag     = $compact ? 'p' : 'h' . max( 2, min( 6, $heading ) );
+	$out     = $compact
+		? '<ul class="ssrw-avis-list ssrw-avis-list--notifications" aria-label="' . esc_attr__( 'Informations importantes', 'astra-ssrw' ) . '">'
+		: '<ul class="ssrw-avis-list">';
 	foreach ( $avis as $post ) {
 		$level = astra_ssrw_avis_level( $post->ID );
 		$out  .= sprintf(
@@ -293,22 +265,11 @@ function astra_ssrw_avis_column( $column, $post_id ): void {
 
 		case 'ssrw_date_fin':
 			$end = (string) get_post_meta( $post_id, 'date_fin', true );
-			echo esc_html( '' !== $end ? astra_ssrw_avis_format_day( $end ) : __( 'Aucune', 'astra-ssrw' ) );
-			if ( '' !== $end && $end < astra_ssrw_avis_today() ) {
+			echo esc_html( '' !== $end ? astra_ssrw_format_ymd( $end ) : __( 'Aucune', 'astra-ssrw' ) );
+			if ( '' !== $end && $end < astra_ssrw_today_ymd() ) {
 				echo ' — ' . esc_html__( 'échu', 'astra-ssrw' );
 			}
 			break;
 	}
 }
 add_action( 'manage_' . ASTRA_SSRW_AVIS_POST_TYPE . '_posts_custom_column', 'astra_ssrw_avis_column', 10, 2 );
-
-/**
- * Date ACF (Ymd) au format de date du site ; la valeur brute si elle est invalide.
- *
- * @param string $ymd Date Ymd.
- */
-function astra_ssrw_avis_format_day( string $ymd ): string {
-	$date = DateTimeImmutable::createFromFormat( '!Ymd', $ymd, wp_timezone() );
-
-	return $date ? wp_date( get_option( 'date_format' ), $date->getTimestamp() ) : $ymd;
-}

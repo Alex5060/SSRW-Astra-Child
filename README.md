@@ -12,8 +12,15 @@ Thème enfant d'[Astra](https://wpastra.com/) pour le site SSRW.
 
 - Emplacement **Menu principal (agent connecté)** : remplace le menu principal et le menu mobile dès qu'un utilisateur est connecté.
 - Menu mobile (« Off-Canvas ») sans menu assigné : il reprend le menu principal.
-- Le menu connecté reçoit automatiquement **Bienvenue {nom}**, avec un sous-menu *Modifier ses informations* (filtre `astra_ssrw_profile_url`, par défaut l'espace agent de SSRW Connector) et *Se déconnecter*.
+- Les menus ne contiennent que leurs éléments : « Bienvenue {nom} » est un élément d'en-tête à part (ci-dessous).
 - Multilingue : la bascule passe par les emplacements de menu (compatibles Polylang / WPML) ; les libellés sont traduisibles (domaine `astra-ssrw`).
+
+## Éléments d'en-tête (`inc/en-tete.php`)
+
+Deux éléments ajoutés au constructeur d'en-tête d'Astra (Apparence → Personnaliser → En-tête → « Insert elements », version gratuite comprise), à placer en bureau **et** en mobile (filtres `astra_header_desktop_items` / `astra_header_mobile_items`, rendu par l'action `astra_render_header_components`) :
+
+- **SSRW – Bienvenue** : « Bienvenue {nom} » et un menu déroulant *Modifier ses informations* (filtre `astra_ssrw_profile_url`), *Modifier mon mot de passe* (agents SSRW, si la page est configurée dans SSRW Connector) et *Se déconnecter*. Rien pour un visiteur non connecté. Élément `<details>` : utilisable au clavier, refermé par Échap ou un clic en dehors.
+- **SSRW – Langues** : liens « FR · DE … » vers la page dans chaque langue (Polylang ou WPML). Rien sans extension multilingue ou avec une seule langue.
 
 ## Couleurs des notifications SSRW Connector
 
@@ -103,12 +110,12 @@ Tout passe par ce type : informations importantes et actualités. Il n'y a pas d
 - **Image mise en avant et extrait** : tous deux facultatifs. Sans extrait, le texte est tronqué automatiquement.
 - **Tri** : urgent, puis important, puis information ; à niveau égal, du plus récent au plus ancien. Une seule requête sert partout : `astra_ssrw_avis_actifs()` dans `inc/avis.php`.
 - **`[ssrw_avis nombre="3"]`** (page de connexion) : avis actifs cochés « visible déconnecté », en encadrés, sans lien vers le détail.
-- **`[ssrw_actus nombre="3"]`** (`inc/actus.php`, page « Espace agent ») :
-  - « Informations importantes » : tous les avis Urgent et Important actifs, en encadrés avec lien ;
+- **`[ssrw_notifications]`** (`inc/actus.php`, page « Espace agent ») : tous les avis Urgent et Important actifs, en notifications compactes, sans titre de section, avec un lien « Lire la suite ». Rien n'est affiché s'il n'y en a pas.
+- **`[ssrw_actus nombre="3"]`** (`inc/actus.php`) :
   - « Actualités » : les N derniers avis Information, en cartes (image, date, titre, extrait, lien) sur une grille de 3 colonnes, 1 sur mobile ;
   - lien « Toutes les actualités » vers la liste.
 
-  Le shortcode ne rend rien pour un visiteur non connecté.
+  Ces deux shortcodes ne rendent rien pour un visiteur non connecté.
 - **`/avis/`** (`archive-ssrw_avis.php`) : même présentation, avec toutes les actualités.
 - **`/avis/{slug}/`** (`single-ssrw_avis.php`) : badge, titre, date, date de fin, image et contenu.
 - **Accès** : la liste et les pages détaillées sont réservées aux connectés par le site fermé de SSRW Connector. Les avis sont exclus de la recherche.
@@ -118,6 +125,51 @@ Tout passe par ce type : informations importantes et actualités. Il n'y a pas d
   - des colonnes 58 % / 42 % avec la classe `ssrw-login` ;
   - à gauche, une colonne `ssrw-urgent` : H2 et `[ssrw_avis nombre="3"]` ;
   - à droite, une colonne `ssrw-login-card` : H2, `[ssrw_login liens="non"]`, petit texte (classe `ssrw-login-note`), `[ssrw_liens_connexion]`.
+
+## Accueil des membres (page « Espace agent »)
+
+Page composée dans l'éditeur, dans cet ordre :
+1. un titre H1 ;
+2. `[ssrw_notifications]` ;
+3. `[ssrw_une]` ;
+4. `[ssrw_actus nombre="3"]` ;
+5. le motif « SSRW – Formulaires en ligne » ;
+6. `[ssrw_walplus nombre="4"]` ;
+7. un bloc Colonnes (classe `ssrw-accueil-duo`) : `[ssrw_walcome]` | motif « SSRW – Lettre d'informations ».
+
+Ces shortcodes ne rendent rien pour un visiteur non connecté.
+
+- **Périodes** (`inc/periodes.php`) : avis, À la une et offres temporaires partagent la même logique de dates.
+  - `astra_ssrw_period_clause()` : début vide ou passé, fin vide ou pas encore passée. Les dates ACF sont stockées en `Ymd`, et le jour courant vient de `current_time( 'mysql' )`.
+  - Colonnes « Période » et « État » de l'administration : « En cours », « Programmé », « Échu ».
+- **À la une** (`inc/une.php`, type ACF `ssrw_une`) :
+  - **Visibilité :** non public, sans page individuelle ni API REST, exclu de la recherche, des sitemaps et des flux.
+  - **Champs :** `image` (obligatoire), `texte` (300 caractères), `bouton_libelle`, `lien`, `nouvel_onglet`, `ordre`, `date_debut`, `date_fin`.
+  - **Affichage** (sans carrousel ; rien sans entrée en cours ; une colonne sur mobile) :
+    - 1 entrée : bandeau peu haut ;
+    - 2 entrées : deux colonnes égales ;
+    - 3 entrées : une grande (la plus petite valeur d'`ordre`) à gauche et deux petites empilées à droite, sur la même hauteur.
+  - **Hauteur des images :** plafonnée, pour que le bloc tienne dans l'écran avec la suite de la page.
+- **Offres temporaires** (`inc/offres-temporaires.php`, type ACF `ssrw_offre_temp`) : promotions limitées dans le temps, séparées du moteur de recherche Wal+. Elles remplacent l'article de blog du site actuel.
+  - **Champs :** `avantage` (obligatoire), `date_debut`, `date_fin` (obligatoire), `fiche_walplus` (fiche liée), `lien_externe`.
+  - **Page :** `/offres-temporaires/{slug}/` (`single-ssrw_offre_temp.php`), sans archive.
+- **`[ssrw_walplus nombre="4"]`** (`inc/accueil.php`) :
+  - d'abord les offres temporaires en cours (la fin la plus proche en premier), avec un badge « Offre temporaire » et la mention « Jusqu'au … » ;
+  - puis les dernières offres Wal+ publiées pour compléter, avec le logo en entier ;
+  - un lien « Toutes les offres ».
+  - Le CPT Wal+ est seulement lu.
+- **`[ssrw_walcome]`** : dernier numéro par date de parution. Il affiche la couverture, le numéro et le mois, un bouton « Lire (PDF) » vers le premier PDF (ou « Voir le numéro » sans PDF), et le lien « Tous les numéros du Walcome ».
+- **Motifs de blocs** (`inc/patterns.php`, catégorie « SSRW ») : « Formulaires en ligne » et « Lettre d'informations ».
+  - Chacun est un encadré `ssrw-encadre` avec un titre et un texte.
+  - « Formulaires en ligne » se termine par un bouton dont le lien vaut `#`, à remplacer dans l'éditeur.
+  - « Lettre d'informations » se termine par le formulaire `[ssrw_newsletter]`.
+- **Lettre d'informations** (`inc/newsletter.php`) :
+  - `[ssrw_newsletter]` : nom, prénom, e-mail (sans pré-remplissage), case « J'ai pris connaissance de l'information relative à ce traitement de données à caractère personnel » et lien « Se désabonner de la lettre d'informations » ;
+  - `[ssrw_newsletter_desabonnement]` : e-mail seul, sur la page `/desabonnement-lettre-informations/`. Le lien est trouvé automatiquement (première page publiée qui porte ce shortcode), ou indiqué par `[ssrw_newsletter desabonnement="ID"]` ;
+  - la case renvoie vers la page de politique de confidentialité de WordPress (filtre `astra_ssrw_legal_url`) ; sans page publiée, le texte n'a pas de lien ;
+  - contrôles côté serveur : nonce, champs obligatoires, e-mail valide, case cochée. En cas d'erreur, la saisie est réaffichée ;
+  - **stockage à brancher** : la saisie validée passe par les filtres `astra_ssrw_newsletter_subscribe` (`nom`, `prenom`, `email`, `information`) et `astra_ssrw_newsletter_unsubscribe` (`email`), qui renvoient `true` ou un `WP_Error`. Tant qu'aucun traitement n'est branché, rien n'est enregistré et le message « Le service de la lettre d'informations n'est pas encore disponible » s'affiche ;
+  - le thème ne stocke, ne journalise ni ne met en cache aucune donnée saisie. Le message de désabonnement est le même, que l'adresse soit inscrite ou non.
 
 ## Configuration ACF versionnée (`acf-json/`)
 
