@@ -3,7 +3,7 @@ Theme Name:   SSRW (Astra enfant)
 Description:  Thème enfant d'Astra pour le site SSRW. Les personnalisations (CSS, gabarits, gabarits de SSRW Connector dans ssrw-connector/) se font ici, pour survivre aux mises à jour d'Astra.
 Author:       SSRW
 Template:     astra
-Version:      0.5.0
+Version:      0.6.0
 Requires at least: 6.4
 Requires PHP: 8.1
 License:      GPL-2.0-or-later
@@ -614,3 +614,262 @@ ul.ssrw-offres__list .ssrw-offres__item {
 	}
 }
 
+
+/*
+ * Page de connexion : colonnes 58 % / 42 % posées dans l'éditeur.
+ * Classes : ssrw-login (colonnes), ssrw-urgent (informations importantes), ssrw-login-card (connexion).
+ */
+
+.entry-content > .wp-block-columns.ssrw-login {
+	padding: 0; /* Astra ajoute une marge intérieure aux colonnes de premier niveau : alignement sur le H1. */
+	gap: 2.5em;
+	align-items: flex-start;
+}
+
+.ssrw-urgent > h2:first-child,
+.ssrw-login-card > h2:first-child {
+	margin-top: 0;
+	font-size: 1.4em;
+	line-height: 1.2;
+}
+
+.ssrw-login-card {
+	padding: 1.75em 2em;
+	border: 1px solid var(--ssrw-border, #e5e7eb);
+	border-top: 4px solid var(--ast-global-color-0, #0170b9);
+	border-radius: 6px;
+	background: #fff;
+	box-shadow: 0 2px 10px rgba(16, 24, 40, 0.06);
+}
+
+.ssrw-login-card .ssrw-form--login label {
+	display: block;
+	margin-bottom: 0.25em;
+	font-weight: 600;
+}
+
+.ssrw-login-card .ssrw-form--login input[type="text"],
+.ssrw-login-card .ssrw-form--login input[type="password"],
+.ssrw-login-card .ssrw-form--login button {
+	width: 100%;
+}
+
+.ssrw-login-card .ssrw-form--login form p:last-child {
+	margin-bottom: 0;
+}
+
+.ssrw-login-card .ssrw-login-note {
+	margin: 1em 0;
+	font-size: 0.85em;
+	line-height: 1.5;
+	opacity: 0.8;
+}
+
+.ssrw-login-card .ssrw-form__links {
+	margin: 0;
+	font-size: 0.9em;
+}
+
+.ssrw-form__links-sep {
+	margin: 0 0.4em;
+	opacity: 0.6;
+}
+
+/*
+ * Avis en encadrés (inc/avis.php : [ssrw_avis], [ssrw_actus], /avis/) : même encadré que les
+ * fiches, couleur et badge texte selon le niveau.
+ */
+
+ul.ssrw-avis-list {
+	margin: 0 0 1.5em;
+	padding: 0;
+	list-style: none;
+}
+
+.ssrw-avis-list .ssrw-avis {
+	margin: 0 0 1em;
+	padding: 1em 1.25em;
+	border-left: 4px solid var(--ast-global-color-0, #0170b9);
+	background: var(--ssrw-item-bg, #f9fafb);
+}
+
+.ssrw-avis-list .ssrw-avis__title {
+	margin: 0;
+	font-size: 1.1em;
+	line-height: 1.35;
+}
+
+.ssrw-avis__date {
+	display: block;
+	margin: 0.2em 0 0.5em;
+	font-size: 0.85em;
+	opacity: 0.75;
+}
+
+.ssrw-avis__text p {
+	margin: 0;
+}
+
+.ssrw-avis-list .ssrw-avis--important {
+	border-left-color: #d97706;
+	background: #fffbeb;
+}
+
+.ssrw-avis-list .ssrw-avis--urgent {
+	border-left-color: #b42318;
+	background: #fef3f2;
+}
+
+/* Badge du niveau (texte + icône) : le niveau ne repose pas que sur la couleur. */
+
+.ssrw-avis__badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3em;
+	margin-right: 0.4em;
+	padding: 0.15em 0.55em;
+	border-radius: 999px;
+	font-size: 0.7em;
+	font-weight: 700;
+	line-height: 1.4;
+	vertical-align: 0.15em;
+}
+
+.ssrw-avis__badge--important {
+	border: 1px solid #d97706;
+	background: #fef3c7;
+	color: #92400e;
+}
+
+.ssrw-avis__badge--urgent {
+	border: 1px solid #b42318;
+	background: #b42318;
+	color: #fff;
+}
+
+.ssrw-avis__icon {
+	flex: none;
+}
+
+/* Liens « Lire la suite » et « Toutes les actualités » : flèche commune des listes. */
+
+.ssrw-avis__more,
+.ssrw-actus__all a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5em;
+	margin-top: 0.5em;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.ssrw-avis__more::after,
+.ssrw-actus__all a::after {
+	content: "";
+	flex-shrink: 0;
+	width: 7px;
+	height: 7px;
+	border-top: 2px solid currentColor;
+	border-right: 2px solid currentColor;
+	transform: rotate(45deg);
+}
+
+/* Actualités ([ssrw_actus], /avis/) : cartes au style de la carte de connexion. */
+
+.ssrw-actus__section + .ssrw-actus__section {
+	margin-top: 2em;
+}
+
+.ssrw-actus__grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1.5em;
+}
+
+.ssrw-actu {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	border: 1px solid var(--ssrw-border, #e5e7eb);
+	border-radius: 6px;
+	background: #fff;
+	box-shadow: 0 2px 10px rgba(16, 24, 40, 0.06);
+}
+
+.ssrw-actu__image img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+}
+
+.ssrw-actu__body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	padding: 1.1em 1.25em 1.25em;
+}
+
+.ssrw-actu__title {
+	margin: 0 0 0.5em;
+	font-size: 1.1em;
+	line-height: 1.35;
+}
+
+.ssrw-actu__title a {
+	text-decoration: none;
+}
+
+.ssrw-actu__excerpt p {
+	margin: 0;
+}
+
+.ssrw-actu .ssrw-avis__date {
+	margin-top: 0;
+}
+
+.ssrw-actu .ssrw-avis__more {
+	margin-top: auto;
+	padding-top: 0.75em;
+}
+
+.ssrw-actus__all {
+	margin: 1.5em 0 0;
+}
+
+/* Page d'un avis : badge du niveau en petit, au-dessus du titre. */
+
+.ssrw-avis-single__level {
+	margin: 0 0 0.5em;
+}
+
+.ssrw-avis-single__level .ssrw-avis__badge {
+	margin-right: 0;
+	font-size: 0.8rem;
+	vertical-align: baseline;
+}
+
+.ssrw-avis-single__meta {
+	opacity: 0.8;
+}
+
+.ssrw-avis-single__meta .ssrw-avis__date {
+	display: inline;
+}
+
+.ssrw-avis-single__image {
+	margin: 0 0 1.5em;
+}
+
+.ssrw-avis-single__image img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 6px;
+}
+
+@media (max-width: 768px) {
+	.ssrw-actus__grid {
+		grid-template-columns: 1fr;
+	}
+}

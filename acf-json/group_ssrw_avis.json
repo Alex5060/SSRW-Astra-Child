@@ -1,0 +1,96 @@
+{
+    "key": "group_ssrw_avis",
+    "title": "Avis",
+    "fields": [
+        {
+            "key": "field_ssrw_avis_niveau",
+            "label": "Niveau",
+            "name": "niveau",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "Couleur de l'encadré sur la page de connexion.",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "info": "Information",
+                "important": "Important",
+                "urgent": "Urgent"
+            },
+            "default_value": "info",
+            "allow_null": 0,
+            "return_format": "value",
+            "ui": 0,
+            "multiple": 0,
+            "ajax": 0,
+            "placeholder": "",
+            "create_options": 0,
+            "save_options": 0
+        },
+        {
+            "key": "field_ssrw_avis_date_fin",
+            "label": "Date de fin",
+            "name": "date_fin",
+            "aria-label": "",
+            "type": "date_picker",
+            "instructions": "Dernier jour d'affichage. Vide : affiché jusqu'à ce que l'avis soit dépublié.",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "display_format": "d\/m\/Y",
+            "return_format": "Ymd",
+            "first_day": 1,
+            "default_to_current_date": 0
+        },
+        {
+            "key": "field_ssrw_avis_visible_deconnectes",
+            "label": "Visible pour les utilisateurs non authentifiés",
+            "name": "visible_deconnectes",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "Affiché aussi sur la page de connexion (sans lien vers le détail).",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": 0,
+            "ui": 1,
+            "ui_on_text": "Oui",
+            "ui_off_text": "Non",
+            "message": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "ssrw_avis"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "side",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [],
+    "active": true,
+    "description": "",
+    "show_in_rest": false,
+    "display_title": "",
+    "enable_acf_abilities": true,
+    "ai_description": "",
+    "modified": 1796387014
+}

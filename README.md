@@ -92,6 +92,33 @@ Archives du Walcome, le magazine papier envoyé aux agents.
 - Champs ACF : `parution` (date, obligatoire, sert au classement), `numero` (facultatif), `pdf_1` à `pdf_5` (groupes `fichier` + `libelle` : ACF gratuit n'a pas de répéteur ; augmenter `ASTRA_SSRW_WALCOME_MAX_PDF` dans `inc/walcome.php` après avoir ajouté des emplacements dans ACF).
 - Les PDF de la médiathèque restent accessibles à quiconque connaît leur adresse, même si le site est fermé.
 
+## Avis et actualités (type de contenu ACF `ssrw_avis`)
+
+Tout passe par ce type : informations importantes et actualités. Il n'y a pas d'articles WordPress.
+
+- **Champs ACF** (encadré latéral) :
+  - `niveau` : `info`, `important` ou `urgent`. Il donne la couleur de l'encadré (classe `ssrw-avis--{niveau}`) et un badge texte avec icône pour Important et Urgent, pour que le niveau ne repose pas que sur la couleur (WCAG 1.4.1) ;
+  - `date_fin` : facultative. C'est le dernier jour d'affichage ; l'avis disparaît ensuite partout. La date est comparée au jour donné par `current_time( 'mysql' )` ;
+  - `visible_deconnectes` : « Visible pour les utilisateurs non authentifiés ». Un champ absent vaut non.
+- **Image mise en avant et extrait** : tous deux facultatifs. Sans extrait, le texte est tronqué automatiquement.
+- **Tri** : urgent, puis important, puis information ; à niveau égal, du plus récent au plus ancien. Une seule requête sert partout : `astra_ssrw_avis_actifs()` dans `inc/avis.php`.
+- **`[ssrw_avis nombre="3"]`** (page de connexion) : avis actifs cochés « visible déconnecté », en encadrés, sans lien vers le détail.
+- **`[ssrw_actus nombre="3"]`** (`inc/actus.php`, page « Espace agent ») :
+  - « Informations importantes » : tous les avis Urgent et Important actifs, en encadrés avec lien ;
+  - « Actualités » : les N derniers avis Information, en cartes (image, date, titre, extrait, lien) sur une grille de 3 colonnes, 1 sur mobile ;
+  - lien « Toutes les actualités » vers la liste.
+
+  Le shortcode ne rend rien pour un visiteur non connecté.
+- **`/avis/`** (`archive-ssrw_avis.php`) : même présentation, avec toutes les actualités.
+- **`/avis/{slug}/`** (`single-ssrw_avis.php`) : badge, titre, date, date de fin, image et contenu.
+- **Accès** : la liste et les pages détaillées sont réservées aux connectés par le site fermé de SSRW Connector. Les avis sont exclus de la recherche.
+- **Administration** : la liste des avis affiche le niveau, la date de fin (avec « échu » si elle est passée) et la visibilité pour les non connectés.
+- **Page de connexion**, posée dans l'éditeur :
+  - un titre H1 ;
+  - des colonnes 58 % / 42 % avec la classe `ssrw-login` ;
+  - à gauche, une colonne `ssrw-urgent` : H2 et `[ssrw_avis nombre="3"]` ;
+  - à droite, une colonne `ssrw-login-card` : H2, `[ssrw_login liens="non"]`, petit texte (classe `ssrw-login-note`), `[ssrw_liens_connexion]`.
+
 ## Configuration ACF versionnée (`acf-json/`)
 
 Les types de contenu, taxonomies et groupes de champs ACF sont enregistrés en JSON dans `acf-json/` (fonction « Local JSON » d'ACF, active dès que ce dossier existe dans le thème actif). C'est une sauvegarde de la configuration indépendante de la base de données.

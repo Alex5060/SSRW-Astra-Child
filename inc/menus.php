@@ -119,11 +119,27 @@ function astra_ssrw_welcome_items( $items, $args ): array {
 			'url'   => (string) apply_filters( 'astra_ssrw_profile_url', astra_ssrw_profile_url() ),
 			'title' => __( 'Modifier ses informations', 'astra-ssrw' ),
 		),
+	);
+
+	// Agents SSRW uniquement (le mot de passe est celui du webservice), si la page est configurée.
+	$password_url = astra_ssrw_password_url();
+	if ( '' !== $password_url ) {
+		$children[] = array(
+			'id'    => 990004,
+			'url'   => $password_url,
+			'title' => __( 'Modifier mon mot de passe', 'astra-ssrw' ),
+		);
+	}
+
+	$children = array_merge(
+		$children,
 		array(
-			'id'    => 990003,
-			'url'   => wp_logout_url( home_url( '/' ) ),
-			'title' => __( 'Se déconnecter', 'astra-ssrw' ),
-		),
+			array(
+				'id'    => 990003,
+				'url'   => wp_logout_url( home_url( '/' ) ),
+				'title' => __( 'Se déconnecter', 'astra-ssrw' ),
+			),
+		)
 	);
 
 	/* translators: %s: nom complet de l'utilisateur connecté. */
@@ -140,13 +156,13 @@ add_filter( 'wp_nav_menu_objects', 'astra_ssrw_welcome_items', 10, 2 );
 /**
  * Élément de menu virtuel (non enregistré en base).
  *
- * @param int      $id      Identifiant unique (non utilisé par un vrai élément).
- * @param int      $parent  Identifiant du parent, 0 pour le premier niveau.
- * @param string   $title   Libellé (échappé par le walker).
- * @param string   $url     URL.
- * @param string[] $classes Classes CSS supplémentaires.
+ * @param int      $id          Identifiant unique (non utilisé par un vrai élément).
+ * @param int      $parent_item Identifiant du parent, 0 pour le premier niveau.
+ * @param string   $title       Libellé (échappé par le walker).
+ * @param string   $url         URL.
+ * @param string[] $classes     Classes CSS supplémentaires.
  */
-function astra_ssrw_menu_item( int $id, int $parent, string $title, string $url, array $classes = array() ): WP_Post {
+function astra_ssrw_menu_item( int $id, int $parent_item, string $title, string $url, array $classes = array() ): WP_Post {
 	$current = '#' !== $url && untrailingslashit( $url ) === untrailingslashit( home_url( add_query_arg( array() ) ) );
 
 	$item = new WP_Post(
@@ -158,7 +174,7 @@ function astra_ssrw_menu_item( int $id, int $parent, string $title, string $url,
 	);
 
 	$item->db_id            = $id;
-	$item->menu_item_parent = $parent;
+	$item->menu_item_parent = $parent_item;
 	$item->object_id        = $id;
 	$item->object           = 'custom';
 	$item->type             = 'custom';
@@ -205,4 +221,23 @@ function astra_ssrw_profile_url(): string {
 	}
 
 	return astra_ssrw_espace_url();
+}
+
+/**
+ * URL de la page « Modifier mon mot de passe » configurée dans SSRW Connector, pour un agent
+ * connecté ; chaîne vide sinon (administrateur WordPress, page non configurée).
+ */
+function astra_ssrw_password_url(): string {
+	if ( ! class_exists( '\SSRW\Connector\Plugin' ) || null === \SSRW\Connector\Plugin::instance() || ! class_exists( '\SSRW\Connector\Auth\CurrentAgent' ) ) {
+		return '';
+	}
+	if ( null === \SSRW\Connector\Auth\CurrentAgent::num() ) {
+		return '';
+	}
+
+	$settings = \SSRW\Connector\Plugin::instance()->settings();
+	$page     = method_exists( $settings, 'get_password_page_id' ) ? $settings->get_password_page_id() : 0;
+	$url      = $page ? get_permalink( $page ) : false;
+
+	return $url ? (string) $url : '';
 }

@@ -13,6 +13,8 @@ require_once __DIR__ . '/inc/contact-form.php';
 require_once __DIR__ . '/inc/services.php';
 require_once __DIR__ . '/inc/offres.php';
 require_once __DIR__ . '/inc/walcome.php';
+require_once __DIR__ . '/inc/avis.php';
+require_once __DIR__ . '/inc/actus.php';
 
 /**
  * Charge les traductions du thème enfant.
