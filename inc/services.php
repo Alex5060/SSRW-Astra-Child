@@ -7,6 +7,10 @@
  * - /services/ : page WordPress ordinaire (slug « services ») contenant le texte d'introduction
  *   et le shortcode [ssrw_liste_services].
  *
+ * Multilingue (Polylang) : les services sont traduits, les fiches contact sont communes aux
+ * langues et restent classées dans les services français. La page d'un service et la liste
+ * tiennent donc compte des contacts de toutes les traductions du service.
+ *
  * @package Astra_SSRW
  */
 
@@ -29,8 +33,71 @@ function astra_ssrw_services_query( $query ): void {
 	$query->set( 'posts_per_page', -1 );
 	$query->set( 'orderby', 'title' );
 	$query->set( 'order', 'ASC' );
+
+	// Service traduit : contacts classés dans l'une ou l'autre de ses traductions. Le service
+	// affiché (titre, langue) reste celui demandé, déjà fixé comme objet de la requête.
+	$term = $query->get_queried_object();
+	$ids  = $term instanceof WP_Term ? astra_ssrw_term_translation_ids( $term ) : array();
+	if ( count( $ids ) > 1 ) {
+		$query->set( ASTRA_SSRW_SERVICES_TAXONOMY, '' );
+		$query->set( 'lang', '' );
+		$query->set(
+			'tax_query', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- Requête de la page du service.
+			array(
+				array(
+					'taxonomy'         => ASTRA_SSRW_SERVICES_TAXONOMY,
+					'field'            => 'term_id',
+					'terms'            => $ids,
+					'include_children' => false,
+				),
+			)
+		);
+	}
 }
 add_action( 'pre_get_posts', 'astra_ssrw_services_query' );
+
+/**
+ * Identifiants d'un terme et de ses traductions Polylang (le terme lui-même en premier).
+ *
+ * @param WP_Term $term Terme.
+ * @return int[]
+ */
+function astra_ssrw_term_translation_ids( WP_Term $term ): array {
+	$ids = array( (int) $term->term_id );
+	if ( function_exists( 'pll_get_term_translations' ) ) {
+		$ids = array_merge( $ids, array_map( 'intval', array_values( (array) pll_get_term_translations( $term->term_id ) ) ) );
+	}
+
+	return array_values( array_unique( $ids ) );
+}
+
+/**
+ * Indique si un service (ou l'une de ses traductions) a au moins une fiche contact publiée.
+ *
+ * @param WP_Term $term Service.
+ */
+function astra_ssrw_service_has_contacts( WP_Term $term ): bool {
+	foreach ( astra_ssrw_term_translation_ids( $term ) as $id ) {
+		$translation = get_term( $id, ASTRA_SSRW_SERVICES_TAXONOMY );
+		if ( $translation instanceof WP_Term && $translation->count > 0 ) {
+			return true;
+		}
+	}
+
+	return false;
+}
+
+/**
+ * Traduction d'une page dans la langue courante (Polylang), sinon la page elle-même.
+ *
+ * @param WP_Post $page Page.
+ */
+function astra_ssrw_translated_page( WP_Post $page ): WP_Post {
+	$id          = function_exists( 'pll_get_post' ) ? (int) pll_get_post( $page->ID ) : 0;
+	$translation = $id ? get_post( $id ) : null;
+
+	return $translation instanceof WP_Post && 'publish' === $translation->post_status ? $translation : $page;
+}
 
 /**
  * Shortcode [ssrw_liste_services] : liste des services ayant au moins une fiche contact.
@@ -54,10 +121,13 @@ function astra_ssrw_services_list( $atts ): string {
 	$terms  = get_terms(
 		array(
 			'taxonomy'   => ASTRA_SSRW_SERVICES_TAXONOMY,
-			'hide_empty' => 'oui' !== $atts['vides'],
+			'hide_empty' => false, // Les contacts peuvent être classés dans une autre traduction.
 			'orderby'    => 'name',
 		)
 	);
+	if ( ! is_wp_error( $terms ) && 'oui' !== $atts['vides'] ) {
+		$terms = array_filter( $terms, 'astra_ssrw_service_has_contacts' );
+	}
 
 	if ( is_wp_error( $terms ) || array() === $terms ) {
 		return '<p>' . esc_html__( 'Aucun service pour le moment.', 'astra-ssrw' ) . '</p>';

@@ -22,6 +22,18 @@ Deux éléments ajoutés au constructeur d'en-tête d'Astra (Apparence → Perso
 - **SSRW – Bienvenue** : « Bienvenue {nom} » et un menu déroulant *Modifier ses informations* (filtre `astra_ssrw_profile_url`), *Modifier mon mot de passe* (agents SSRW, si la page est configurée dans SSRW Connector) et *Se déconnecter*. Rien pour un visiteur non connecté. Élément `<details>` : utilisable au clavier, refermé par Échap ou un clic en dehors.
 - **SSRW – Langues** : liens « FR · DE … » vers la page dans chaque langue (Polylang ou WPML). Rien sans extension multilingue ou avec une seule langue.
 
+## Traductions (`languages/`)
+
+`{locale}.l10n.php` (format PHP de WordPress 6.5+, sans compilation `.mo`) : tableau `messages` « chaîne française => traduction ». Allemand (`de_DE`) : en-tête, accueil des membres, lettre d'informations, pages des services. Les menus se traduisent par langue dans Polylang (un menu par langue et par emplacement).
+
+Réglages Polylang attendus :
+
+- « La langue est définie par le contenu » : une page ou une fiche traduite porte sa langue ; un contenu commun s'affiche dans la dernière langue choisie par le visiteur (cookie).
+- Traduits : pages, `offres_walplus`, `offres_tourisme`, `ssrw_avis`, `ssrw_une`, `ssrw_offre_temp`, taxonomie `services`.
+- Communs aux langues : fiches `contacts`, `walcome`, taxonomies des offres (thématiques, provinces, villes).
+- Services traduits et contacts communs : la page d'un service et `[ssrw_liste_services]` reprennent les contacts classés dans n'importe quelle traduction du service (les contacts restent classés dans les services français).
+- `inc/polylang.php` : les liens d'archive des types traduits gardent la langue courante (`/de/wal-plus/`).
+
 ## Couleurs des notifications SSRW Connector
 
 Surcharger les variables CSS dans `style.css`, par exemple :

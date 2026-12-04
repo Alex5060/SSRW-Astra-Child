@@ -79,6 +79,7 @@ $astra_ssrw_field = static function ( string $name ): string {
 			<?php
 			$astra_ssrw_services_page = get_page_by_path( 'services' );
 			if ( $astra_ssrw_services_page instanceof WP_Post && 'publish' === $astra_ssrw_services_page->post_status ) :
+				$astra_ssrw_services_page = astra_ssrw_translated_page( $astra_ssrw_services_page );
 				?>
 				<p class="ssrw-service__back"><a href="<?php echo esc_url( get_permalink( $astra_ssrw_services_page ) ); ?>">← <?php esc_html_e( 'Tous les services', 'astra-ssrw' ); ?></a></p>
 			<?php endif; ?>

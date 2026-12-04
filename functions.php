@@ -10,6 +10,7 @@ defined( 'ABSPATH' ) || exit;
 require_once __DIR__ . '/inc/periodes.php';
 require_once __DIR__ . '/inc/menus.php';
 require_once __DIR__ . '/inc/en-tete.php';
+require_once __DIR__ . '/inc/polylang.php';
 require_once __DIR__ . '/inc/contacts.php';
 require_once __DIR__ . '/inc/contact-form.php';
 require_once __DIR__ . '/inc/services.php';
