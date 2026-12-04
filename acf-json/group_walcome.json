@@ -1,0 +1,357 @@
+{
+    "key": "group_walcome",
+    "title": "Walcome",
+    "fields": [
+        {
+            "key": "field_walcome_parution",
+            "label": "Date de parution",
+            "name": "parution",
+            "aria-label": "",
+            "type": "date_picker",
+            "instructions": "Sert au classement des archives par année (les plus récents d'abord).",
+            "required": 1,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "display_format": "d\/m\/Y",
+            "return_format": "Ymd",
+            "first_day": 1,
+            "default_to_current_date": 0
+        },
+        {
+            "key": "field_walcome_numero",
+            "label": "Numéro",
+            "name": "numero",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Facultatif.",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_walcome_pdf_1",
+            "label": "PDF 1",
+            "name": "pdf_1",
+            "aria-label": "",
+            "type": "group",
+            "instructions": "Jusqu'à 5 fichiers PDF (Walcome, supplément…). Laisser vides les emplacements inutiles.",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "row",
+            "sub_fields": [
+                {
+                    "key": "field_walcome_pdf_1_fichier",
+                    "label": "Fichier",
+                    "name": "fichier",
+                    "aria-label": "",
+                    "type": "file",
+                    "instructions": "",
+                    "required": false,
+                    "conditional_logic": false,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "array",
+                    "library": "all",
+                    "mime_types": "pdf",
+                    "min_size": 0,
+                    "max_size": 0
+                },
+                {
+                    "key": "field_walcome_pdf_1_libelle",
+                    "label": "Libellé",
+                    "name": "libelle",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "Texte du lien (ex. Walcome complet). Par défaut : titre du fichier.",
+                    "required": false,
+                    "conditional_logic": false,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": ""
+                }
+            ]
+        },
+        {
+            "key": "field_walcome_pdf_2",
+            "label": "PDF 2",
+            "name": "pdf_2",
+            "aria-label": "",
+            "type": "group",
+            "instructions": "",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "row",
+            "sub_fields": [
+                {
+                    "key": "field_walcome_pdf_2_fichier",
+                    "label": "Fichier",
+                    "name": "fichier",
+                    "aria-label": "",
+                    "type": "file",
+                    "instructions": "",
+                    "required": false,
+                    "conditional_logic": false,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "array",
+                    "library": "all",
+                    "mime_types": "pdf",
+                    "min_size": 0,
+                    "max_size": 0
+                },
+                {
+                    "key": "field_walcome_pdf_2_libelle",
+                    "label": "Libellé",
+                    "name": "libelle",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "Texte du lien (ex. Walcome complet). Par défaut : titre du fichier.",
+                    "required": false,
+                    "conditional_logic": false,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": ""
+                }
+            ]
+        },
+        {
+            "key": "field_walcome_pdf_3",
+            "label": "PDF 3",
+            "name": "pdf_3",
+            "aria-label": "",
+            "type": "group",
+            "instructions": "",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "row",
+            "sub_fields": [
+                {
+                    "key": "field_walcome_pdf_3_fichier",
+                    "label": "Fichier",
+                    "name": "fichier",
+                    "aria-label": "",
+                    "type": "file",
+                    "instructions": "",
+                    "required": false,
+                    "conditional_logic": false,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "array",
+                    "library": "all",
+                    "mime_types": "pdf",
+                    "min_size": 0,
+                    "max_size": 0
+                },
+                {
+                    "key": "field_walcome_pdf_3_libelle",
+                    "label": "Libellé",
+                    "name": "libelle",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "Texte du lien (ex. Walcome complet). Par défaut : titre du fichier.",
+                    "required": false,
+                    "conditional_logic": false,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": ""
+                }
+            ]
+        },
+        {
+            "key": "field_walcome_pdf_4",
+            "label": "PDF 4",
+            "name": "pdf_4",
+            "aria-label": "",
+            "type": "group",
+            "instructions": "",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "row",
+            "sub_fields": [
+                {
+                    "key": "field_walcome_pdf_4_fichier",
+                    "label": "Fichier",
+                    "name": "fichier",
+                    "aria-label": "",
+                    "type": "file",
+                    "instructions": "",
+                    "required": false,
+                    "conditional_logic": false,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "array",
+                    "library": "all",
+                    "mime_types": "pdf",
+                    "min_size": 0,
+                    "max_size": 0
+                },
+                {
+                    "key": "field_walcome_pdf_4_libelle",
+                    "label": "Libellé",
+                    "name": "libelle",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "Texte du lien (ex. Walcome complet). Par défaut : titre du fichier.",
+                    "required": false,
+                    "conditional_logic": false,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": ""
+                }
+            ]
+        },
+        {
+            "key": "field_walcome_pdf_5",
+            "label": "PDF 5",
+            "name": "pdf_5",
+            "aria-label": "",
+            "type": "group",
+            "instructions": "",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "row",
+            "sub_fields": [
+                {
+                    "key": "field_walcome_pdf_5_fichier",
+                    "label": "Fichier",
+                    "name": "fichier",
+                    "aria-label": "",
+                    "type": "file",
+                    "instructions": "",
+                    "required": false,
+                    "conditional_logic": false,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "array",
+                    "library": "all",
+                    "mime_types": "pdf",
+                    "min_size": 0,
+                    "max_size": 0
+                },
+                {
+                    "key": "field_walcome_pdf_5_libelle",
+                    "label": "Libellé",
+                    "name": "libelle",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "Texte du lien (ex. Walcome complet). Par défaut : titre du fichier.",
+                    "required": false,
+                    "conditional_logic": false,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": ""
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "walcome"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [],
+    "active": true,
+    "description": "",
+    "show_in_rest": false,
+    "display_title": "",
+    "enable_acf_abilities": true,
+    "ai_description": "",
+    "modified": 1796377533
+}

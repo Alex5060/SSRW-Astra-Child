@@ -83,6 +83,15 @@ Deux types de contenu configurés dans ACF, avec la logique commune dans `inc/of
   - coordonnées communes (`template-parts/offres-coordonnees.php`) : adresse, puis téléphone, e-mail protégé des robots et site web précédés d'une icône.
 - Les pages d'un terme (`/thematiques/{terme}/`, `/provinces/{terme}/`, `/villes/{terme}/`, `/thematiques-tourisme/{terme}/`) redirigent vers la liste filtrée (les provinces vers Wal+).
 
+## Walcome (type de contenu ACF `walcome`)
+
+Archives du Walcome, le magazine papier envoyé aux agents.
+
+- **`/walcome/`** (`archive-walcome.php`) : numéros regroupés par année de parution, les plus récents d'abord ; titre de chaque numéro vers sa page, dans la même liste à flèche que `[ssrw_liste_services]`.
+- **`/walcome/{numero}/`** (`single-walcome.php`) : titre, numéro et mois de parution, contenu de la page (éditeur WordPress), couverture et liens vers les PDF (libellé, ou titre du fichier par défaut, et taille).
+- Champs ACF : `parution` (date, obligatoire, sert au classement), `numero` (facultatif), `pdf_1` à `pdf_5` (groupes `fichier` + `libelle` : ACF gratuit n'a pas de répéteur ; augmenter `ASTRA_SSRW_WALCOME_MAX_PDF` dans `inc/walcome.php` après avoir ajouté des emplacements dans ACF).
+- Les PDF de la médiathèque restent accessibles à quiconque connaît leur adresse, même si le site est fermé.
+
 ## Configuration ACF versionnée (`acf-json/`)
 
 Les types de contenu, taxonomies et groupes de champs ACF sont enregistrés en JSON dans `acf-json/` (fonction « Local JSON » d'ACF, active dès que ce dossier existe dans le thème actif). C'est une sauvegarde de la configuration indépendante de la base de données.
