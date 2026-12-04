@@ -58,3 +58,27 @@ Le message est envoyé à l'adresse du champ ACF `email`. Cette adresse n'est **
   - Le shortcode liste les services qui ont au moins un contact.
   - `[ssrw_liste_services vides="oui"]` inclut aussi les services vides.
   - `format="liste"` (par défaut) affiche une ligne par service ; `format="grille"` affiche des cartes côte à côte. Exemple : `[ssrw_liste_services format="grille"]`.
+
+## Offres : Wal+ et tourisme (types de contenu ACF)
+
+Deux types de contenu configurés dans ACF, avec la logique commune dans `inc/offres.php` :
+
+| | Wal+ (`offres_walplus`) | Tourisme (`offres_tourisme`) |
+|---|---|---|
+| Contenu | Offres des commerçants partenaires | Offres touristiques, parcs d'attractions compris |
+| Liste / fiche | `/wal-plus/`, `/wal-plus/{offre}/` | `/tourisme/`, `/tourisme/{offre}/` |
+| Thématiques | `thematiques` (hiérarchique) | `thematiques_tourisme` (hiérarchique) |
+| Autres classements | `provinces` (partagée), `villes` | `provinces` (partagée) |
+| Champs ACF | `adresse`, `localite`, `telephone`, `email`, `site_web`, `presentation`, `avantage`, `moyens_paiement` (« Paiement »), `comment_profiter`, `important` | `description` (texte et photos), `horaires`, `tarifs`, `adresse`, `localite`, `telephone`, `email`, `site_web`, `liens`, `acces`, `benefits` (oui/non), `benefits_lien` |
+
+- **Listes** (`template-parts/offres-archive.php`, appelée par `archive-offres_*.php`) :
+  - formulaire de recherche (`template-parts/offres-search.php`) : thématique (sous-thématiques en retrait), province, ville (Wal+), mots-clés, « uniquement Benefits at work » (tourisme), tri par nom ou par lieu (`localite`) ;
+  - filtres en paramètres GET : `?thematique=…&province=…&ville=…&mots=…&benefits=1&tri=lieu` ;
+  - les mots-clés sont cherchés dans le titre et les champs textes de l'offre (chaque mot doit être trouvé) ;
+  - résultat : logo, nom, localité et badge « Benefits at work », sans date ni pagination.
+- **Fiches** :
+  - en-tête : logo (image mise en avant), titre, provinces et thématiques (liens vers la liste filtrée) ;
+  - Wal+ : avantage mis en évidence avec la note « Important », « Pour profiter de cet avantage », présentation ; encadré coordonnées et paiement ;
+  - tourisme : encadré Benefits at work (bouton vers l'offre si un lien est saisi), tarifs mis en évidence, présentation, horaires, accès ; encadré coordonnées et liens utiles ; date de mise à jour ;
+  - coordonnées communes (`template-parts/offres-coordonnees.php`) : adresse, puis téléphone, e-mail protégé des robots et site web précédés d'une icône.
+- Les pages d'un terme (`/thematiques/{terme}/`, `/provinces/{terme}/`, `/villes/{terme}/`, `/thematiques-tourisme/{terme}/`) redirigent vers la liste filtrée (les provinces vers Wal+).

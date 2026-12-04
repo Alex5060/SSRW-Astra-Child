@@ -3,7 +3,7 @@ Theme Name:   SSRW (Astra enfant)
 Description:  Thème enfant d'Astra pour le site SSRW. Les personnalisations (CSS, gabarits, gabarits de SSRW Connector dans ssrw-connector/) se font ici, pour survivre aux mises à jour d'Astra.
 Author:       SSRW
 Template:     astra
-Version:      0.3.0
+Version:      0.4.0
 Requires at least: 6.4
 Requires PHP: 8.1
 License:      GPL-2.0-or-later
@@ -187,5 +187,330 @@ Text Domain:  astra-ssrw
 @media (max-width: 600px) {
 	.ssrw-service__person {
 		flex-direction: column;
+	}
+}
+
+/* Offres Wal+ : fiche (single-offres_walplus.php) et listes (archive-offres_walplus.php). */
+
+.ssrw-offre__logo {
+	margin-bottom: 1em;
+}
+
+.ssrw-offre__logo img {
+	display: block;
+	max-width: 240px;
+	max-height: 160px;
+	width: auto;
+	height: auto;
+}
+
+.ssrw-offre__terms {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: 0.25em 1em;
+	margin: 0.75em 0 0;
+}
+
+.ssrw-offre__terms dt {
+	font-weight: 600;
+}
+
+.ssrw-offre__terms dd {
+	margin: 0;
+}
+
+.ssrw-offre__body {
+	display: grid;
+	grid-template-columns: minmax(0, 2fr) minmax(14em, 1fr);
+	gap: 2em;
+	align-items: start;
+	margin-top: 1.5em;
+}
+
+.ssrw-offre__body h2 {
+	margin: 0 0 0.5em;
+	font-size: 1.3em;
+}
+
+.ssrw-offre__body h3 {
+	margin: 1.25em 0 0.25em;
+	font-size: 1em;
+}
+
+.ssrw-offre__avantage {
+	margin-bottom: 2em;
+	padding: 1.25em 1.5em;
+	border-left: 4px solid var(--ast-global-color-0, #0170b9);
+	background: var(--ssrw-item-bg, #f9fafb);
+	font-size: 1.05em;
+}
+
+.ssrw-offre__avantage > :last-child,
+.ssrw-offre__section > :last-child,
+.ssrw-offre__important > :last-child,
+.ssrw-offre__card > :last-child {
+	margin-bottom: 0;
+}
+
+.ssrw-offre__important {
+	margin-top: 1em;
+	padding: 0.75em 1em;
+	border: 1px solid #f0c36d;
+	border-radius: 4px;
+	background: #fff8e5;
+	font-size: 0.95em;
+}
+
+.ssrw-offre__important p {
+	display: inline;
+}
+
+.ssrw-offre__section {
+	margin-bottom: 2em;
+}
+
+.ssrw-offre__card {
+	padding: 1.25em 1.5em;
+	border: 1px solid var(--ssrw-border, #e5e7eb);
+	border-radius: 4px;
+}
+
+.ssrw-offre__contacts {
+	margin: 0.75em 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ssrw-offre__contacts li {
+	display: flex;
+	gap: 0.6em;
+	align-items: center;
+	margin: 0.4em 0;
+	overflow-wrap: anywhere;
+}
+
+.ssrw-offre__contacts .ssrw-icon {
+	display: block;
+	flex-shrink: 0;
+	width: 1.15em;
+	height: 1.15em;
+	color: var(--ast-global-color-0, #0170b9);
+}
+
+.ssrw-offre__back {
+	margin-top: 1.5em;
+}
+
+.ssrw-offre__updated {
+	margin: 1.5em 0 0;
+	font-size: 0.85em;
+	opacity: 0.75;
+}
+
+.ssrw-offre__description img {
+	height: auto;
+}
+
+/* Offre touristique disponible sur Benefits at work. */
+.ssrw-offre__benefits {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75em 1.25em;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 1.5em;
+	padding: 0.9em 1.25em;
+	border: 1px solid #9fd3b1;
+	border-radius: 4px;
+	background: #eefaf2;
+}
+
+.ssrw-offre__benefits p {
+	margin: 0;
+}
+
+.ssrw-offre__benefits-link {
+	display: inline-block;
+	padding: 0.5em 1em;
+	border-radius: 4px;
+	background: #1e7b45;
+	color: #fff;
+	font-weight: 600;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.ssrw-offre__benefits-link:hover,
+.ssrw-offre__benefits-link:focus {
+	background: #155c33;
+	color: #fff;
+}
+
+.ssrw-badge {
+	display: inline-block;
+	margin-left: 0.5em;
+	padding: 0.1em 0.5em;
+	border-radius: 999px;
+	background: #eefaf2;
+	color: #1e7b45;
+	font-size: 0.8em;
+	font-weight: 600;
+	vertical-align: middle;
+}
+
+/* Formulaire de recherche des listes d'offres. */
+.ssrw-offres-search {
+	margin: 0 0 1.5em;
+	padding: 1.5em;
+	border-radius: 6px;
+	background: var(--ssrw-item-bg, #f3f4f6);
+}
+
+.ssrw-offres-search__row {
+	display: grid;
+	grid-template-columns: 12em minmax(0, 1fr);
+	gap: 0.5em 1.5em;
+	align-items: center;
+	margin: 0 0 1em;
+	padding: 0;
+	border: 0;
+	min-width: 0;
+}
+
+.ssrw-offres-search__row--top {
+	align-items: start;
+}
+
+.ssrw-offres-search__label {
+	font-weight: 600;
+}
+
+/* Colonnes remplies de haut en bas ; une thématique et ses sous-thématiques restent ensemble. */
+.ssrw-offres-search__themes {
+	column-width: 15em;
+	column-gap: 1.5em;
+}
+
+.ssrw-offres-search__group {
+	break-inside: avoid;
+	padding-bottom: 0.35em;
+}
+
+.ssrw-offres-search__themes label,
+.ssrw-offres-search__check {
+	display: flex;
+	gap: 0.45em;
+	align-items: baseline;
+	margin: 0;
+	padding: 0.1em 0;
+	font-weight: normal;
+}
+
+.ssrw-offres-search__themes .ssrw-offres-search__child {
+	padding-left: 1.4em;
+}
+
+.ssrw-offres-search select,
+.ssrw-offres-search input[type="search"] {
+	width: 100%;
+	max-width: 22em;
+}
+
+.ssrw-offres-search__actions {
+	display: flex;
+	gap: 1.25em;
+	align-items: center;
+	padding-left: 13.5em;
+}
+
+.ssrw-offres__count {
+	margin: 0 0 0.5em;
+	font-size: 0.9em;
+	opacity: 0.8;
+}
+
+/* Liste des offres : logo, nom et localité. */
+.ssrw-offres__text {
+	display: flex;
+	flex-direction: column;
+	gap: 0.15em;
+}
+
+.ssrw-offres__meta {
+	font-size: 0.85em;
+	font-weight: normal;
+	opacity: 0.85;
+}
+
+.ssrw-offres__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	border-top: 1px solid var(--ssrw-border, #e5e7eb);
+}
+
+.ssrw-offres__item {
+	margin: 0;
+	border-bottom: 1px solid var(--ssrw-border, #e5e7eb);
+}
+
+.ssrw-offres__item a {
+	display: flex;
+	gap: 1.25em;
+	align-items: center;
+	padding: 0.75em 0.5em;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.ssrw-offres__item a::after {
+	content: "\203A";
+	margin-left: auto;
+	font-size: 1.4em;
+	line-height: 1;
+}
+
+.ssrw-offres__item a:hover,
+.ssrw-offres__item a:focus {
+	background: var(--ssrw-item-bg, #f9fafb);
+}
+
+/* Cadre fixe : les logos, de proportions variées, restent alignés (vide si pas de logo). */
+.ssrw-offres__logo {
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	width: 120px;
+	height: 64px;
+}
+
+.ssrw-offres__logo img {
+	display: block;
+	max-width: 100%;
+	max-height: 100%;
+	width: auto;
+	height: auto;
+	object-fit: contain;
+}
+
+@media (max-width: 768px) {
+	.ssrw-offre__body {
+		grid-template-columns: 1fr;
+	}
+
+	.ssrw-offres-search__row {
+		grid-template-columns: 1fr;
+	}
+
+	.ssrw-offres-search__actions {
+		padding-left: 0;
+	}
+}
+
+@media (max-width: 480px) {
+	.ssrw-offres__logo {
+		width: 80px;
+		height: 48px;
 	}
 }
