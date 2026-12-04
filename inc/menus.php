@@ -92,7 +92,7 @@ add_filter( 'wp_nav_menu_args', 'astra_ssrw_nav_menu_args' );
 function astra_ssrw_espace_url(): string {
 	if ( class_exists( '\SSRW\Connector\Plugin' ) && null !== \SSRW\Connector\Plugin::instance() ) {
 		$page = \SSRW\Connector\Plugin::instance()->settings()->get_espace_page_id();
-		$url  = $page ? get_permalink( $page ) : false;
+		$url  = $page ? get_permalink( astra_ssrw_connector_page( $page ) ) : false;
 		if ( $url ) {
 			return $url;
 		}
@@ -109,7 +109,7 @@ function astra_ssrw_profile_url(): string {
 	if ( class_exists( '\SSRW\Connector\Plugin' ) && null !== \SSRW\Connector\Plugin::instance() ) {
 		$settings = \SSRW\Connector\Plugin::instance()->settings();
 		$page     = method_exists( $settings, 'get_profile_page_id' ) ? $settings->get_profile_page_id() : 0;
-		$url      = $page ? get_permalink( $page ) : false;
+		$url      = $page ? get_permalink( astra_ssrw_connector_page( $page ) ) : false;
 		if ( $url ) {
 			return $url;
 		}
@@ -132,7 +132,16 @@ function astra_ssrw_password_url(): string {
 
 	$settings = \SSRW\Connector\Plugin::instance()->settings();
 	$page     = method_exists( $settings, 'get_password_page_id' ) ? $settings->get_password_page_id() : 0;
-	$url      = $page ? get_permalink( $page ) : false;
+	$url      = $page ? get_permalink( astra_ssrw_connector_page( $page ) ) : false;
 
 	return $url ? (string) $url : '';
+}
+
+/**
+ * Page configurée dans SSRW Connector, dans la langue du visiteur si elle est traduite.
+ *
+ * @param int $page_id Page configurée.
+ */
+function astra_ssrw_connector_page( int $page_id ): int {
+	return class_exists( '\SSRW\Connector\Config\Multilingual' ) ? \SSRW\Connector\Config\Multilingual::page( $page_id ) : $page_id;
 }
