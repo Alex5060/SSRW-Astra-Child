@@ -82,3 +82,13 @@ Deux types de contenu configurés dans ACF, avec la logique commune dans `inc/of
   - tourisme : encadré Benefits at work (bouton vers l'offre si un lien est saisi), tarifs mis en évidence, présentation, horaires, accès ; encadré coordonnées et liens utiles ; date de mise à jour ;
   - coordonnées communes (`template-parts/offres-coordonnees.php`) : adresse, puis téléphone, e-mail protégé des robots et site web précédés d'une icône.
 - Les pages d'un terme (`/thematiques/{terme}/`, `/provinces/{terme}/`, `/villes/{terme}/`, `/thematiques-tourisme/{terme}/`) redirigent vers la liste filtrée (les provinces vers Wal+).
+
+## Configuration ACF versionnée (`acf-json/`)
+
+Les types de contenu, taxonomies et groupes de champs ACF sont enregistrés en JSON dans `acf-json/` (fonction « Local JSON » d'ACF, active dès que ce dossier existe dans le thème actif). C'est une sauvegarde de la configuration indépendante de la base de données.
+
+- **Après une modification dans ACF** (site de dev) : ACF réécrit le fichier concerné sur le serveur. Le rapatrier dans le dépôt puis commiter :
+  `ssh … 'tar cf - -C /var/www/ssrw-dev/wp-content/themes/astra-ssrw acf-json' | tar xf -`
+- **Sur un autre site** (production, réinstallation) : déployer le thème avec `acf-json/`, puis ACF → Groupes de champs (et Types de publication, Taxonomies) → « Synchronisation disponible » pour importer la configuration en base.
+- **Droits sur le serveur** : le dossier doit rester modifiable par le serveur web (`www-data`), sinon ACF ne peut plus réécrire les fichiers. Ne pas l'écraser lors d'un déploiement du thème par archive (ne pas y inclure `acf-json/`, ou le rapatrier d'abord).
+- Les termes (thématiques, provinces, villes…) et les contenus ne sont pas dans ces fichiers.

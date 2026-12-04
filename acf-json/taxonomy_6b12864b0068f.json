@@ -1,0 +1,67 @@
+{
+    "key": "taxonomy_6b12864b0068f",
+    "title": "Thématiques tourisme",
+    "menu_order": 0,
+    "active": true,
+    "taxonomy": "thematiques_tourisme",
+    "object_type": [
+        "offres_tourisme"
+    ],
+    "advanced_configuration": 1,
+    "import_source": "",
+    "import_date": "",
+    "labels": {
+        "name": "Thématiques tourisme",
+        "singular_name": "Thématique",
+        "menu_name": "Thématiques",
+        "all_items": "Toutes les thématiques",
+        "edit_item": "Modifier la thématique",
+        "view_item": "Voir",
+        "update_item": "Mettre à jour",
+        "add_new_item": "Ajouter une thématique",
+        "new_item_name": "Nom",
+        "parent_item": "Thématique parente",
+        "search_items": "Rechercher",
+        "not_found": "Aucune thématique",
+        "no_terms": "Aucune thématique",
+        "back_to_items": "← Retour"
+    },
+    "description": "",
+    "capabilities": {
+        "manage_terms": "manage_categories",
+        "edit_terms": "manage_categories",
+        "delete_terms": "manage_categories",
+        "assign_terms": "edit_posts"
+    },
+    "public": 1,
+    "publicly_queryable": 1,
+    "hierarchical": 1,
+    "show_ui": 1,
+    "show_in_menu": 1,
+    "show_in_nav_menus": 1,
+    "show_in_rest": 1,
+    "rest_base": "",
+    "rest_namespace": "wp\/v2",
+    "rest_controller_class": "WP_REST_Terms_Controller",
+    "show_tagcloud": 0,
+    "show_in_quick_edit": 1,
+    "show_admin_column": 1,
+    "rewrite": {
+        "permalink_rewrite": "custom_permalink",
+        "slug": "thematiques-tourisme",
+        "with_front": "1",
+        "rewrite_hierarchical": "0"
+    },
+    "query_var": "post_type_key",
+    "query_var_name": "",
+    "default_term": {
+        "default_term_enabled": "0"
+    },
+    "sort": 0,
+    "meta_box": "default",
+    "meta_box_cb": "",
+    "meta_box_sanitize_cb": "",
+    "enable_acf_abilities": true,
+    "ai_description": "",
+    "modified": 1796377021
+}
