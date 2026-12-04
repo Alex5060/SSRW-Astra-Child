@@ -3,7 +3,7 @@ Theme Name:   SSRW (Astra enfant)
 Description:  Thème enfant d'Astra pour le site SSRW. Les personnalisations (CSS, gabarits, gabarits de SSRW Connector dans ssrw-connector/) se font ici, pour survivre aux mises à jour d'Astra.
 Author:       SSRW
 Template:     astra
-Version:      0.2.0
+Version:      0.3.0
 Requires at least: 6.4
 Requires PHP: 8.1
 License:      GPL-2.0-or-later
@@ -12,3 +12,180 @@ Text Domain:  astra-ssrw
 */
 
 /* Styles propres au site SSRW : chargés après ceux d'Astra. */
+
+/* Fiches « Contacts » (single-contacts.php) : complète la feuille de SSRW Connector (notices, grilles, boutons). */
+
+.ssrw-contact__card {
+	margin: 0 0 2em;
+	padding: 1.25em 1.5em;
+	border-left: 4px solid var(--ast-global-color-0, #0170b9);
+	background: var(--ssrw-item-bg, #f9fafb);
+}
+
+.ssrw-contact__name {
+	margin: 0;
+	font-size: 1.2em;
+	font-weight: 700;
+}
+
+.ssrw-contact__role {
+	margin: 0.25em 0 0;
+	opacity: 0.85;
+}
+
+.ssrw-contact__details {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: 0.25em 1em;
+	margin: 1em 0 0;
+}
+
+.ssrw-contact__details dt {
+	font-weight: 600;
+}
+
+.ssrw-contact__details dd {
+	margin: 0;
+}
+
+.ssrw-contact-form label {
+	display: block;
+	margin-bottom: 0.25em;
+	font-weight: 600;
+}
+
+.ssrw-contact-form input:not([type="radio"]),
+.ssrw-contact-form select,
+.ssrw-contact-form textarea {
+	width: 100%;
+}
+
+.ssrw-contact-form .ssrw-choice > label {
+	display: inline-flex;
+	font-weight: normal;
+}
+
+.ssrw-contact-form .ssrw-notice ul {
+	margin: 0.5em 0 0 1.25em;
+}
+
+/* Champ piège anti-robots : hors écran (et non display:none, que certains robots détectent). */
+.ssrw-hp {
+	position: absolute !important;
+	left: -9999px !important;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+/* Services : liste des services (/services/) et page d'un service (taxonomy-services.php). */
+
+.ssrw-services {
+	margin: 1.5em 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ssrw-services__item a {
+	font-weight: 600;
+	text-decoration: none;
+}
+
+/* [ssrw_liste_services format="liste"] (défaut) : une ligne par service. */
+.ssrw-services--liste {
+	border-top: 1px solid var(--ssrw-border, #e5e7eb);
+}
+
+.ssrw-services--liste .ssrw-services__item {
+	margin: 0;
+	border-bottom: 1px solid var(--ssrw-border, #e5e7eb);
+}
+
+.ssrw-services--liste .ssrw-services__item a {
+	display: flex;
+	gap: 0.75em;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0.75em 0.5em;
+}
+
+.ssrw-services--liste .ssrw-services__item a::after {
+	content: "\203A";
+	font-size: 1.4em;
+	line-height: 1;
+}
+
+/* [ssrw_liste_services format="grille"] : cartes côte à côte. */
+.ssrw-services--grille {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(16em, 1fr));
+	gap: 0.75em;
+}
+
+.ssrw-services--grille .ssrw-services__item {
+	margin: 0;
+}
+
+.ssrw-services--grille .ssrw-services__item a {
+	display: block;
+	height: 100%;
+	padding: 0.85em 1.1em;
+	border: 1px solid var(--ssrw-border, #d0d5dd);
+	border-left: 4px solid var(--ast-global-color-0, #0170b9);
+	border-radius: 4px;
+}
+
+.ssrw-services__item a:hover,
+.ssrw-services__item a:focus {
+	background: var(--ssrw-item-bg, #f9fafb);
+}
+
+.ssrw-service__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ssrw-service__person {
+	display: flex;
+	gap: 1em;
+	align-items: flex-start;
+	justify-content: space-between;
+	padding: 0.9em 0;
+	border-bottom: 1px solid var(--ssrw-border, #e5e7eb);
+}
+
+.ssrw-service__info p {
+	margin: 0;
+}
+
+.ssrw-service__name a {
+	font-weight: 600;
+}
+
+.ssrw-service .ssrw-service__mail {
+	display: inline-flex;
+	flex-shrink: 0;
+	gap: 0.5em;
+	align-items: center;
+	font-size: 0.9em;
+	line-height: 1.2;
+	white-space: nowrap;
+}
+
+.ssrw-service__mail .ssrw-icon {
+	display: block;
+	flex-shrink: 0;
+	width: 1.25em;
+	height: 1.25em;
+}
+
+.ssrw-service__back {
+	margin-top: 1.5em;
+}
+
+@media (max-width: 600px) {
+	.ssrw-service__person {
+		flex-direction: column;
+	}
+}

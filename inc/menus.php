@@ -116,7 +116,7 @@ function astra_ssrw_welcome_items( $items, $args ): array {
 			 *
 			 * @param string $url URL.
 			 */
-			'url'   => (string) apply_filters( 'astra_ssrw_profile_url', astra_ssrw_espace_url() ),
+			'url'   => (string) apply_filters( 'astra_ssrw_profile_url', astra_ssrw_profile_url() ),
 			'title' => __( 'Modifier ses informations', 'astra-ssrw' ),
 		),
 		array(
@@ -188,4 +188,21 @@ function astra_ssrw_espace_url(): string {
 	}
 
 	return home_url( '/' );
+}
+
+/**
+ * URL de la page « Mes informations personnelles » configurée dans SSRW Connector,
+ * sinon celle de l'espace agent.
+ */
+function astra_ssrw_profile_url(): string {
+	if ( class_exists( '\SSRW\Connector\Plugin' ) && null !== \SSRW\Connector\Plugin::instance() ) {
+		$settings = \SSRW\Connector\Plugin::instance()->settings();
+		$page     = method_exists( $settings, 'get_profile_page_id' ) ? $settings->get_profile_page_id() : 0;
+		$url      = $page ? get_permalink( $page ) : false;
+		if ( $url ) {
+			return $url;
+		}
+	}
+
+	return astra_ssrw_espace_url();
 }
